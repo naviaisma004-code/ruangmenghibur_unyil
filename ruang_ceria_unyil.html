@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Ceria Unyil 💜</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        violetDeep: '#1b102c',
+                        plumSoft: '#2c1947',
+                        amethyst: '#7b4bb7',
+                        lilac: '#c8a2f8',
+                        lavenderMist: '#f5efff',
+                        goldWarm: '#f7d58b',
+                        inkPlum: '#231338',
+                    },
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang ungu lembut & elegan */
+        body {
+            background: radial-gradient(circle at 20% 10%, #3b1f63 0%, #221338 48%, #140b22 100%);
+            background-attachment: fixed;
+            color: #f5efff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Canvas cahaya ungu lembut & efek selebrasi */
+        #aura-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Kartu Glassmorphism bernuansa ungu hangat */
+        .violet-card {
+            background: rgba(44, 25, 71, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(200, 162, 248, 0.28);
+            box-shadow: 0 20px 45px rgba(8, 4, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Gradasi judul lembut */
+        .lilac-gradient {
+            background: linear-gradient(90deg, #f5efff 0%, #d8b8ff 50%, #f7d58b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Tombol interaktif */
+        .btn-lilac {
+            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-lilac:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(155, 107, 230, 0.32);
+        }
+        .btn-lilac:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Animasi melayang pelan */
+        @keyframes softBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-soft-bob {
+            animation: softBob 3.8s ease-in-out infinite;
+        }
+
+        /* Pop-up emoji/teks saat klik */
+        .pop-float {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            font-weight: 700;
+            animation: popFadeUp 1.15s ease-out forwards;
+        }
+        @keyframes popFadeUp {
+            0% { transform: translate(-50%, 0) scale(0.75); opacity: 0; }
+            25% { transform: translate(-50%, -16px) scale(1.1); opacity: 1; }
+            100% { transform: translate(-50%, -68px) scale(0.95); opacity: 0; }
+        }
+
+        /* Game 1: Tangkap Bintang Ungu */
+        #star-arena {
+            position: relative;
+            width: 100%;
+            height: 245px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(20, 11, 34, 0.8), rgba(58, 31, 99, 0.65));
+            border: 1.5px dashed rgba(200, 162, 248, 0.4);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        .falling-star {
+            position: absolute;
+            top: -42px;
+            font-size: 2.1rem;
+            cursor: pointer;
+            user-select: none;
+            filter: drop-shadow(0 0 10px rgba(247, 213, 139, 0.55));
+            transition: transform 0.1s ease;
+        }
+        .falling-star:active {
+            transform: scale(1.3);
+        }
+
+        /* Game 2: Cocokkan Kartu Senyum */
+        .smile-card {
+            perspective: 800px;
+            height: 78px;
+            cursor: pointer;
+        }
+        .smile-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .smile-card.flipped .smile-inner,
+        .smile-card.matched .smile-inner {
+            transform: rotateY(180deg);
+        }
+        .smile-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border: 1px solid rgba(200, 162, 248, 0.35);
+        }
+        .smile-front {
+            background: linear-gradient(135deg, rgba(84, 46, 136, 0.9), rgba(38, 20, 64, 0.95));
+            color: #f7d58b;
+            font-size: 1.25rem;
+        }
+        .smile-back {
+            background: linear-gradient(135deg, #f5efff, #e3ceff);
+            color: #231338;
+            font-size: 1.7rem;
+            transform: rotateY(180deg);
+        }
+
+        /* Game 3: Pecahkan Gelembung Ceria */
+        #bubble-arena {
+            position: relative;
+            width: 100%;
+            height: 245px;
+            border-radius: 20px;
+            background: radial-gradient(circle at center, rgba(72, 39, 118, 0.65), rgba(20, 11, 34, 0.88));
+            border: 1.5px dashed rgba(200, 162, 248, 0.4);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        .joy-bubble {
+            position: absolute;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(186, 136, 255, 0.35) 60%, rgba(123, 75, 183, 0.5));
+            border: 1.5px solid rgba(245, 239, 255, 0.6);
+            box-shadow: 0 0 16px rgba(200, 162, 248, 0.35), inset 0 0 10px rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            cursor: pointer;
+            user-select: none;
+            animation: bubbleAppear 0.25s ease-out;
+        }
+        .joy-bubble:active {
+            transform: scale(1.22);
+        }
+        @keyframes bubbleAppear {
+            from { transform: scale(0.3); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen px-4 py-8 sm:py-12 selection:bg-lilac selection:text-violetDeep">
+
+    <!-- Canvas cahaya ungu & konfeti -->
+    <canvas id="aura-canvas"></canvas>
+
+    <!-- Tombol Mute / Unmute Suara Lembut -->
+    <button id="sound-btn" onclick="toggleSound()" aria-label="Atur efek suara lembut"
+        class="fixed top-4 right-4 z-50 violet-card rounded-full px-4 py-2 flex items-center gap-2 text-xs sm:text-sm font-semibold text-goldWarm border border-lilac/35 shadow-xl">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Suara: Nyala</span>
+    </button>
+
+    <main class="relative z-10 w-full max-w-3xl mx-auto flex flex-col gap-7 pb-10">
+
+        <!-- ===================================================== -->
+        <!-- 1. HEADER UNGU HANGAT UNTUK UNYIL                     -->
+        <!-- ===================================================== -->
+        <header class="text-center pt-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amethyst/30 border border-lilac/35 text-lilac text-xs font-semibold mb-3 animate-soft-bob">
+                <span>💜</span>
+                <span>Edisi Khusus Warna Favorit Unyil</span>
+                <span>✨</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold lilac-gradient leading-tight mb-3">
+                Halo, Unyil! Ayo Senyum Dulu
+            </h1>
+            <p class="text-lavenderMist/80 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                Ruang ungu kecil ini dibuat biar Unyil bisa santai, ketawa tipis-tipis, main game ringan, dan ngeluarin semua isi hati tanpa ditahan.
+            </p>
+        </header>
+
+        <!-- ===================================================== -->
+        <!-- 2. CANDEAN RINGAN & AJAKAN BERCANDA UNTUK UNYIL        -->
+        <!-- ===================================================== -->
+        <section class="violet-card rounded-3xl p-6 sm:p-8 text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-lilac/15 border border-lilac/30 text-lilac text-xs font-semibold mb-3">
+                Sesi Bercanda Ringan
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl text-goldWarm mb-2">
+                Bercanda Dikit Sama Unyil
+            </h2>
+            <p class="text-xs sm:text-sm text-lavenderMist/75 max-w-lg mx-auto mb-5">
+                Pilih tombol di bawah ini buat lelucon ringan yang ramah, termasuk candaan tipis soal darah Arab sedikit yang ada di diri Unyil.
+            </p>
+
+            <!-- Kotak Tampilan Lelucon -->
+            <div class="rounded-2xl bg-violetDeep/75 border border-lilac/30 p-5 sm:p-6 min-h-[115px] flex flex-col items-center justify-center mb-5 transition-all">
+                <span id="joke-badge" class="text-[11px] uppercase tracking-widest text-goldWarm/85 font-semibold mb-1.5">
+                    Siap bikin Unyil ketawa
+                </span>
+                <p id="joke-text" class="font-serif italic text-base sm:text-lg text-lavenderMist leading-relaxed">
+                    “Ayo bercanda dulu, Unyil. Jangan pasang muka serius terus ya, nanti kalah manis sama warna ungu.”
+                </p>
+            </div>
+
+            <!-- Tombol-Tombol Candaan -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button onclick="tellJoke('arab', event)"
+                    class="btn-lilac violet-card hover:bg-amethyst/40 border-lilac/40 rounded-2xl px-4 py-3.5 text-xs sm:text-sm font-semibold text-lavenderMist flex items-center justify-center gap-2">
+                    <span>🕌</span> <span>Candaan Darah Arab</span>
+                </button>
+                <button onclick="tellJoke('unyil', event)"
+                    class="btn-lilac violet-card hover:bg-amethyst/40 border-lilac/40 rounded-2xl px-4 py-3.5 text-xs sm:text-sm font-semibold text-lavenderMist flex items-center justify-center gap-2">
+                    <span>😄</span> <span>Bercanda Buat Unyil</span>
+                </button>
+                <button onclick="tellJoke('ajak', event)"
+                    class="btn-lilac bg-gradient-to-r from-amethyst to-[#9c6ade] text-lavenderMist font-bold rounded-2xl px-4 py-3.5 text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <span>🎉</span> <span>Ajak Ketawa Bareng</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 3. RUANG UNGKAP HATI & UNEK-UNEK (LOCALSTORAGE)        -->
+        <!-- ===================================================== -->
+        <section class="violet-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-goldWarm font-semibold">Ruang Aman Unyil</span>
+                    <h2 class="font-serif text-2xl text-lavenderMist">Ungkap Hati, Unek-Unek, atau Kekesalan</h2>
+                </div>
+                <span id="save-status" class="text-xs text-lilac/85 italic">Tersimpan otomatis di browser ini</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-lavenderMist/75 mb-4 leading-relaxed">
+                Lagi ada yang bikin jengkel, capek, atau pengen diomongin tapi males cerita panjang? Tulis aja di sini. Mau disimpan, disalin, atau dilepaskan biar plong — bebas!
+            </p>
+
+            <textarea id="vent-textarea" rows="4" placeholder="Tulis unek-unek, kekesalan kecil, atau isi hati Unyil di sini..."
+                oninput="autoSaveVent()"
+                class="w-full rounded-2xl bg-violetDeep/80 border border-lilac/35 focus:border-goldWarm focus:outline-none p-4 text-sm text-lavenderMist placeholder:text-lavenderMist/40 leading-relaxed mb-4"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="saveVentManually(event)"
+                        class="btn-lilac bg-gradient-to-r from-lilac to-goldWarm text-violetDeep font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm">
+                        💾 Simpan Catatan
+                    </button>
+                    <button onclick="copyVent(event)"
+                        class="btn-lilac violet-card border-lilac/35 hover:bg-amethyst/35 text-lavenderMist font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+                        📋 Salin Teks
+                    </button>
+                </div>
+                <button onclick="releaseVent(event)"
+                    class="btn-lilac bg-rose-900/45 hover:bg-rose-800/60 border border-rose-300/30 text-rose-100 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+                    🍃 Lepaskan &amp; Bersihkan
+                </button>
+            </div>
+
+            <p id="vent-feedback" class="text-xs font-serif italic text-goldWarm mt-3 min-h-[20px]"></p>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 4. TIGA MINI-GAME SERU UNTUK UNYIL                    -->
+        <!-- ===================================================== -->
+        <section class="violet-card rounded-3xl p-6 sm:p-8 text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-goldWarm/15 border border-goldWarm/35 text-goldWarm text-xs font-semibold mb-2">
+                Zona Main Seru
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl lilac-gradient mb-4">Tiga Mini-Game Penghilang Bad Mood</h2>
+
+            <!-- Tab Pemilihan 3 Mini-Game -->
+            <div class="grid grid-cols-3 gap-2 mb-6">
+                <button onclick="switchMiniGame(1)" id="tab-mg-1"
+                    class="btn-lilac rounded-2xl p-2.5 text-xs font-semibold border border-goldWarm bg-amethyst/35 text-goldWarm">
+                    ⭐ Tangkap Bintang Ungu
+                </button>
+                <button onclick="switchMiniGame(2)" id="tab-mg-2"
+                    class="btn-lilac rounded-2xl p-2.5 text-xs font-semibold border border-lilac/25 bg-violetDeep/60 text-lavenderMist/80">
+                    🃏 Cocokkan Kartu Senyum
+                </button>
+                <button onclick="switchMiniGame(3)" id="tab-mg-3"
+                    class="btn-lilac rounded-2xl p-2.5 text-xs font-semibold border border-lilac/25 bg-violetDeep/60 text-lavenderMist/80">
+                    🫧 Pecahkan Gelembung Ceria
+                </button>
+            </div>
+
+            <!-- MINI-GAME 1: TANGKAP BINTANG UNGU -->
+            <div id="mg-panel-1">
+                <p class="text-xs sm:text-sm text-lavenderMist/80 mb-3">
+                    Ketuk bintang ungu &amp; emas yang jatuh! Kumpulkan <b>10 bintang</b> biar mood Unyil makin terang.
+                </p>
+                <div class="flex items-center justify-between max-w-sm mx-auto text-xs text-goldWarm mb-2.5">
+                    <span id="star-status">Siap tangkap bintangnya?</span>
+                    <span>Bintang: <b id="star-score">0</b> / 10</span>
+                </div>
+                <div id="star-arena" class="flex items-center justify-center">
+                    <button id="start-star-btn" onclick="startStarGame()"
+                        class="btn-lilac bg-gradient-to-r from-lilac to-goldWarm text-violetDeep font-bold px-6 py-2.5 rounded-full text-sm shadow-lg z-10">
+                        Mulai Tangkap Bintang ✨
+                    </button>
+                </div>
+            </div>
+
+            <!-- MINI-GAME 2: COCOKKAN KARTU SENYUM -->
+            <div id="mg-panel-2" class="hidden">
+                <p class="text-xs sm:text-sm text-lavenderMist/80 mb-3">
+                    Temukan 6 pasangan kartu ekspresi ceria untuk Unyil!
+                </p>
+                <p id="smile-status" class="text-xs font-serif italic text-goldWarm mb-3 min-h-[20px]">
+                    Balik dua kartu untuk mencari pasangannya.
+                </p>
+                <div id="smile-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-w-md mx-auto mb-3"></div>
+                <button onclick="initSmileGame()" class="text-xs text-lilac hover:text-goldWarm underline">
+                    Acak ulang kartu ↺
+                </button>
+            </div>
+
+            <!-- MINI-GAME 3: PECAHKAN GELEMBUNG CERIA -->
+            <div id="mg-panel-3" class="hidden">
+                <p class="text-xs sm:text-sm text-lavenderMist/80 mb-3">
+                    Pecahkan gelembung ceria yang bermunculan dan kumpulkan poin senyum!
+                </p>
+                <div class="flex items-center justify-between max-w-sm mx-auto text-xs text-goldWarm mb-2.5">
+                    <span id="bubble-status">Tekan mulai untuk memunculkan gelembung!</span>
+                    <span>Poin: <b id="bubble-score">0</b></span>
+                </div>
+                <div id="bubble-arena" class="flex items-center justify-center">
+                    <button id="start-bubble-btn" onclick="startBubbleGame()"
+                        class="btn-lilac bg-gradient-to-r from-lilac to-goldWarm text-violetDeep font-bold px-6 py-2.5 rounded-full text-sm shadow-lg z-10">
+                        Mulai Pecahkan Gelembung 🫧
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 5. PESAN PENUTUP HANGAT UNTUK UNYIL                   -->
+        <!-- ===================================================== -->
+        <section class="violet-card rounded-3xl p-6 sm:p-8 text-center border border-goldWarm/30">
+            <p class="font-serif italic text-base sm:text-lg text-lavenderMist leading-relaxed mb-4">
+                “Apa pun yang lagi bikin Unyil kepikiran hari ini, ingat ya: selalu ada ruang buat cerita, ketawa lagi, dan disayang dengan tulus.”
+            </p>
+            <button onclick="celebrateUnyil(event)"
+                class="btn-lilac bg-gradient-to-r from-amethyst via-lilac to-goldWarm text-violetDeep font-bold px-7 py-3 rounded-full text-xs sm:text-sm shadow-lg inline-flex items-center gap-2">
+                <span>💜</span> <span>Kirim Semangat Buat Unyil</span>
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        /* -----------------------------------------------------------
+         * 1. WEB AUDIO API: EFEK SUARA LEMBUT & RAMAH
+         * ----------------------------------------------------------- */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playGentleNote(freq, type = 'sine', duration = 0.45, vol = 0.05, delay = 0) {
+            if (!soundEnabled) return;
+            ensureAudio();
+            const now = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(vol, now + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.04);
+        }
+
+        function sfxSoftPop() {
+            playGentleNote(523.25, 'sine', 0.25, 0.05, 0);
+            playGentleNote(783.99, 'triangle', 0.35, 0.035, 0.05);
+        }
+
+        function sfxSparkleChime() {
+            [587.33, 739.99, 880.00, 1174.66].forEach((f, idx) => {
+                playGentleNote(f, 'sine', 0.55, 0.04, idx * 0.055);
+            });
+        }
+
+        function sfxWarmChord() {
+            [293.66, 369.99, 440.00, 587.33].forEach((f, idx) => {
+                playGentleNote(f, 'sine', 1.3, 0.035, idx * 0.06);
+            });
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-label').textContent = soundEnabled ? 'Suara: Nyala' : 'Suara: Mati';
+            if (soundEnabled) {
+                ensureAudio();
+                sfxSoftPop();
+            }
+        }
+
+        /* -----------------------------------------------------------
+         * 2. CANVAS: CAHAYA UNGU LEMBUT & KONFETI PERAYAAN
+         * ----------------------------------------------------------- */
+        const canvas = document.getElementById('aura-canvas');
+        const ctx = canvas.getContext('2d');
+        const orbs = [];
+        const confetti = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 18; i++) {
+            orbs.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 55 + 25,
+                vx: (Math.random() - 0.5) * 0.25,
+                vy: -(Math.random() * 0.25 + 0.08),
+                alpha: Math.random() * 0.12 + 0.04,
+                gold: Math.random() > 0.72
+            });
+        }
+
+        function spawnConfettiBurst(count = 65) {
+            const colors = ['#c8a2f8', '#f7d58b', '#9c6ade', '#f5efff'];
+            for (let i = 0; i < count; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: -15 - Math.random() * 140,
+                    vy: Math.random() * 3 + 1.8,
+                    vx: (Math.random() - 0.5) * 2.6,
+                    size: Math.random() * 7 + 4,
+                    rot: Math.random() * 360,
+                    rotV: (Math.random() - 0.5) * 7,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function renderAura() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Cahaya ungu & emas lembut melayang
+            orbs.forEach(o => {
+                o.x += o.vx;
+                o.y += o.vy;
+                if (o.y < -o.r) {
+                    o.y = canvas.height + o.r;
+                    o.x = Math.random() * canvas.width;
+                }
+                const grad = ctx.createRadialGradient(o.x, o.y, 2, o.x, o.y, o.r);
+                if (o.gold) {
+                    grad.addColorStop(0, `rgba(247, 213, 139, ${o.alpha})`);
+                    grad.addColorStop(1, 'rgba(247, 213, 139, 0)');
+                } else {
+                    grad.addColorStop(0, `rgba(200, 162, 248, ${o.alpha})`);
+                    grad.addColorStop(1, 'rgba(200, 162, 248, 0)');
+                }
+                ctx.beginPath();
+                ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+            });
+
+            // Konfeti
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.y += c.vy;
+                c.x += c.vx;
+                c.rot += c.rotV;
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate((c.rot * Math.PI) / 180);
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.65);
+                ctx.restore();
+                if (c.y > canvas.height + 25) confetti.splice(i, 1);
+            }
+
+            requestAnimationFrame(renderAura);
+        }
+        renderAura();
+
+        function spawnPop(x, y, text, color = '#f7d58b') {
+            const el = document.createElement('div');
+            el.className = 'pop-float text-sm sm:text-base';
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.style.color = color;
+            el.textContent = text;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1150);
+        }
+
+        /* -----------------------------------------------------------
+         * 3. CANDEAN RINGAN & RAMAH UNTUK UNYIL
+         * ----------------------------------------------------------- */
+        const jokeBank = {
+            arab: [
+                { badge: 'Candaan Darah Arab • Ramah', text: '“Kata orang ada darah Arab sedikit di diri Unyil — pantes aura wibawanya kerasa, eh pas diajak bercanda tetep bisa ketawa lepas.”' },
+                { badge: 'Candaan Darah Arab • Ramah', text: '“Darah Arabnya mungkin cuma sedikit, tapi kalau udah ngomong pelan-pelan nadanya tetep berkarisma. Coba ngomong ‘habibti/ya akhi’ versi santai deh, pasti lucu!”' },
+                { badge: 'Candaan Darah Arab • Ramah', text: '“Kalau Unyil lagi cemberut, berasa kayak sultan padang pasir yang lagi nunggu kurma manis — eh, maksudnya nunggu diajak ngobrol seru.”' },
+                { badge: 'Candaan Darah Arab • Ramah', text: '“Perpaduan unik banget ya: keturunan Arab sedikit, suka warna ungu, dan dipanggilnya Unyil. Kombinasi yang nggak bakal ada duanya.”' }
+            ],
+            unyil: [
+                { badge: 'Bercanda Buat Unyil', text: '“Unyil ini kalau lagi mode diem kelihatan kalem, padahal aslinya seru kalau udah mulai ngebanyol.”' },
+                { badge: 'Bercanda Buat Unyil', text: '“Hari ini Unyil resmi naik pangkat jadi duta warna ungu sedunia. Tugasnya cuma satu: jangan lupa senyum.”' },
+                { badge: 'Bercanda Buat Unyil', text: '“Kalau Unyil lagi ngambek tipis-tipis, tandanya lagi butuh camilan enak sama perhatian ekstra.”' },
+                { badge: 'Bercanda Buat Unyil', text: '“Unyil tuh ibarat notifikasi yang ditunggu-tunggu — kalau lama nggak muncul, berasa ada yang kurang.”' }
+            ],
+            ajak: [
+                { badge: 'Ajak Ketawa Bareng', text: '“Coba tarik napas, buang pelan... terus bayangin muka aku lagi nyoba bikin lelucon garing demi bikin Unyil ketawa.”' },
+                { badge: 'Ajak Ketawa Bareng', text: '“Kesepakatan hari ini: Unyil ketawa minimal sekali, dan nanti aku traktir cerita seru atau hal receh yang bikin senyum.”' },
+                { badge: 'Ajak Ketawa Bareng', text: '“Kalau Unyil ketawa hari ini, anggap aja itu kemenangan besar buat bikin hari ini jadi jauh lebih ringan.”' },
+                { badge: 'Ajak Ketawa Bareng', text: '“Yuk, kita ubah mode ‘lagi males’ jadi mode ‘santai aja dulu, nanti juga ketawa sendiri’.”' }
+            ]
+        };
+        const lastJokeIndex = { arab: -1, unyil: -1, ajak: -1 };
+
+        function tellJoke(category, ev) {
+            sfxSoftPop();
+            if (ev) spawnPop(ev.clientX, ev.clientY, '😄', '#f7d58b');
+
+            const list = jokeBank[category];
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * list.length);
+            } while (idx === lastJokeIndex[category] && list.length > 1);
+            lastJokeIndex[category] = idx;
+
+            const item = list[idx];
+            const textEl = document.getElementById('joke-text');
+            const badgeEl = document.getElementById('joke-badge');
+            textEl.style.opacity = '0';
+            setTimeout(() => {
+                badgeEl.textContent = item.badge;
+                textEl.textContent = item.text;
+                textEl.style.opacity = '1';
+            }, 140);
+        }
+
+        /* -----------------------------------------------------------
+         * 4. RUANG UNGKAP HATI & UNEK-UNEK (LOCALSTORAGE)
+         * ----------------------------------------------------------- */
+        const STORAGE_KEY = 'ruang_ceria_unyil_catatan_v1';
+        const ventArea = document.getElementById('vent-textarea');
+        const ventFeedback = document.getElementById('vent-feedback');
+        const saveStatus = document.getElementById('save-status');
+
+        // Muat catatan tersimpan saat halaman dibuka
+        (function loadSavedVent() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    ventArea.value = saved;
+                    saveStatus.textContent = 'Catatan lama Unyil berhasil dimuat';
+                }
+            } catch (err) {
+                saveStatus.textContent = 'Mode catatan aktif';
+            }
+        })();
+
+        function autoSaveVent() {
+            try {
+                localStorage.setItem(STORAGE_KEY, ventArea.value);
+                saveStatus.textContent = 'Tersimpan otomatis';
+            } catch (err) {
+                saveStatus.textContent = 'Sedang mengetik...';
+            }
+        }
+
+        function saveVentManually(ev) {
+            sfxSparkleChime();
+            if (ev) spawnPop(ev.clientX, ev.clientY, '💾 Tersimpan', '#c8a2f8');
+            try {
+                localStorage.setItem(STORAGE_KEY, ventArea.value);
+            } catch (err) {
+                // Abaikan jika penyimpanan dibatasi
+            }
+            if (ventArea.value.trim() === '') {
+                ventFeedback.textContent = '“Kotaknya masih kosong nih, Unyil. Kalau ada unek-unek, tulis aja ya.”';
+            } else {
+                ventFeedback.textContent = '“Sudah disimpan baik-baik. Terima kasih sudah berani menuliskannya.”';
+            }
+        }
+
+        function copyVent(ev) {
+            sfxSoftPop();
+            if (ev) spawnPop(ev.clientX, ev.clientY, '📋 Disalin', '#f7d58b');
+            if (!ventArea.value.trim()) {
+                ventFeedback.textContent = '“Belum ada teks untuk disalin, Unyil.”';
+                return;
+            }
+            const helper = document.createElement('textarea');
+            helper.value = ventArea.value;
+            document.body.appendChild(helper);
+            helper.select();
+            document.execCommand('copy');
+            document.body.removeChild(helper);
+            ventFeedback.textContent = '“Teks sudah disalin ke clipboard!”';
+        }
+
+        function releaseVent(ev) {
+            sfxWarmChord();
+            if (ev) spawnPop(ev.clientX, ev.clientY, '🍃 Plong!', '#f7d58b');
+            ventArea.value = '';
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {
+                // Abaikan jika penyimpanan dibatasi
+            }
+            saveStatus.textContent = 'Sudah dilepaskan';
+            ventFeedback.textContent = '“Fiuuh... sudah dilepaskan ya, Unyil. Semoga hatinya terasa lebih ringan sekarang.”';
+        }
+
+        /* -----------------------------------------------------------
+         * 5. TIGA MINI-GAME SERU
+         * ----------------------------------------------------------- */
+        let smileReady = false;
+
+        function switchMiniGame(num) {
+            sfxSoftPop();
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`mg-panel-${i}`).classList.toggle('hidden', i !== num);
+                const tab = document.getElementById(`tab-mg-${i}`);
+                if (i === num) {
+                    tab.className = 'btn-lilac rounded-2xl p-2.5 text-xs font-semibold border border-goldWarm bg-amethyst/35 text-goldWarm';
+                } else {
+                    tab.className = 'btn-lilac rounded-2xl p-2.5 text-xs font-semibold border border-lilac/25 bg-violetDeep/60 text-lavenderMist/80';
+                }
+            }
+            if (num === 2 && !smileReady) {
+                initSmileGame();
+            }
+        }
+
+        // --- MINI-GAME 1: TANGKAP BINTANG UNGU ---
+        let starCount = 0;
+        let starSpawner = null;
+
+        function startStarGame() {
+            sfxSparkleChime();
+            starCount = 0;
+            document.getElementById('star-score').textContent = '0';
+            document.getElementById('star-status').textContent = 'Tangkap bintangnya, Unyil!';
+            document.getElementById('start-star-btn').classList.add('hidden');
+
+            const arena = document.getElementById('star-arena');
+            arena.querySelectorAll('.falling-star').forEach(el => el.remove());
+
+            clearInterval(starSpawner);
+            starSpawner = setInterval(() => {
+                if (starCount >= 10) {
+                    clearInterval(starSpawner);
+                    return;
+                }
+                spawnFallingStar();
+            }, 650);
+        }
+
+        function spawnFallingStar() {
+            const arena = document.getElementById('star-arena');
+            const star = document.createElement('div');
+            star.className = 'falling-star';
+            star.textContent = Math.random() > 0.45 ? '🌟' : '💜';
+
+            const maxLeft = Math.max(16, arena.clientWidth - 48);
+            star.style.left = `${10 + Math.random() * maxLeft}px`;
+
+            let yPos = -40;
+            const speed = Math.random() * 1.3 + 1.8;
+
+            const fallLoop = setInterval(() => {
+                yPos += speed;
+                star.style.top = `${yPos}px`;
+                if (yPos > arena.clientHeight + 20) {
+                    clearInterval(fallLoop);
+                    star.remove();
+                }
+            }, 16);
+
+            star.onclick = (ev) => {
+                clearInterval(fallLoop);
+                star.remove();
+                starCount++;
+                sfxSoftPop();
+                spawnPop(ev.clientX, ev.clientY, '✨ +1', '#f7d58b');
+                document.getElementById('star-score').textContent = starCount;
+
+                if (starCount >= 10) {
+                    clearInterval(starSpawner);
+                    arena.querySelectorAll('.falling-star').forEach(el => el.remove());
+                    document.getElementById('star-status').textContent = '10 bintang terkumpul! Keren banget, Unyil 💜';
+                    sfxWarmChord();
+                    spawnConfettiBurst(45);
+                    const btn = document.getElementById('start-star-btn');
+                    btn.textContent = 'Main Lagi ↺';
+                    btn.classList.remove('hidden');
+                }
+            };
+
+            arena.appendChild(star);
+        }
+
+        // --- MINI-GAME 2: COCOKKAN KARTU SENYUM ---
+        const smilePairs = ['😄', '🥰', '😎', '🤩', '💜', '🌈'];
+        let selectedSmiles = [];
+        let matchedSmiles = 0;
+        let lockSmileBoard = false;
+
+        function initSmileGame() {
+            smileReady = true;
+            selectedSmiles = [];
+            matchedSmiles = 0;
+            lockSmileBoard = false;
+            document.getElementById('smile-status').textContent = 'Balik dua kartu untuk mencari pasangannya.';
+
+            const cards = [...smilePairs, ...smilePairs].sort(() => Math.random() - 0.5);
+            const grid = document.getElementById('smile-grid');
+            grid.innerHTML = '';
+
+            cards.forEach((symbol) => {
+                const card = document.createElement('div');
+                card.className = 'smile-card';
+                card.dataset.symbol = symbol;
+                card.innerHTML = `
+                    <div class="smile-inner">
+                        <div class="smile-face smile-front">💜</div>
+                        <div class="smile-face smile-back">${symbol}</div>
+                    </div>
+                `;
+                card.onclick = () => flipSmileCard(card);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipSmileCard(card) {
+            if (lockSmileBoard || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+            sfxSoftPop();
+            card.classList.add('flipped');
+            selectedSmiles.push(card);
+
+            if (selectedSmiles.length === 2) {
+                lockSmileBoard = true;
+                const [first, second] = selectedSmiles;
+                if (first.dataset.symbol === second.dataset.symbol) {
+                    sfxSparkleChime();
+                    first.classList.add('matched');
+                    second.classList.add('matched');
+                    matchedSmiles++;
+                    selectedSmiles = [];
+                    lockSmileBoard = false;
+                    document.getElementById('smile-status').textContent =
+                        `Cocok! (${matchedSmiles} / ${smilePairs.length} pasangan)`;
+
+                    if (matchedSmiles === smilePairs.length) {
+                        document.getElementById('smile-status').textContent =
+                            'Semua kartu senyum cocok! Semoga Unyil ikut senyum juga 😄';
+                        sfxWarmChord();
+                        spawnConfettiBurst(45);
+                    }
+                } else {
+                    setTimeout(() => {
+                        first.classList.remove('flipped');
+                        second.classList.remove('flipped');
+                        selectedSmiles = [];
+                        lockSmileBoard = false;
+                    }, 700);
+                }
+            }
+        }
+
+        // --- MINI-GAME 3: PECAHKAN GELEMBUNG CERIA ---
+        let bubbleScore = 0;
+        let bubbleInterval = null;
+        let bubbleActive = false;
+
+        function startBubbleGame() {
+            sfxSparkleChime();
+            bubbleActive = true;
+            document.getElementById('start-bubble-btn').classList.add('hidden');
+            document.getElementById('bubble-status').textContent = 'Pecahkan gelembungnya sebelum menghilang!';
+
+            spawnJoyBubble();
+            clearInterval(bubbleInterval);
+            bubbleInterval = setInterval(() => {
+                const arena = document.getElementById('bubble-arena');
+                if (bubbleActive && arena.querySelectorAll('.joy-bubble').length < 5) {
+                    spawnJoyBubble();
+                }
+            }, 720);
+        }
+
+        function spawnJoyBubble() {
+            const arena = document.getElementById('bubble-arena');
+            const emojis = ['😄', '✨', '💜', '🎶', '🍬'];
+            const bubble = document.createElement('div');
+            bubble.className = 'joy-bubble';
+            bubble.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+            const maxX = Math.max(20, arena.clientWidth - 64);
+            const maxY = Math.max(20, arena.clientHeight - 64);
+            bubble.style.left = `${10 + Math.random() * maxX}px`;
+            bubble.style.top = `${10 + Math.random() * maxY}px`;
+
+            bubble.onclick = (ev) => {
+                bubbleScore += 10;
+                sfxSoftPop();
+                spawnPop(ev.clientX, ev.clientY, 'Pop! +10', '#f5efff');
+                document.getElementById('bubble-score').textContent = bubbleScore;
+                document.getElementById('bubble-status').textContent =
+                    bubbleScore >= 100 ? 'Wah, udah 100+ poin! Mood Unyil pasti makin naik 🎉' : 'Mantap, pecahin lagi!';
+                bubble.remove();
+            };
+
+            arena.appendChild(bubble);
+            setTimeout(() => {
+                if (bubble.parentNode) bubble.remove();
+            }, 2400);
+        }
+
+        /* -----------------------------------------------------------
+         * 6. PERAYAAN SEMANGAT PENUTUP
+         * ----------------------------------------------------------- */
+        function celebrateUnyil(ev) {
+            sfxWarmChord();
+            if (ev) spawnPop(ev.clientX, ev.clientY, '💜 Semangat Unyil!', '#f7d58b');
+            spawnConfettiBurst(60);
+        }
+    </script>
+</body>
+</html>
